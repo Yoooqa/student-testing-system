@@ -1,0 +1,25 @@
+# Git / IDE
+.git
+.gitignore
+.cursor
+*.md
+
+# Local Python (не нужны в образе — ставим из requirements.backend.txt)
+venv
+.venv
+__pycache__
+*.py[cod]
+*$py.class
+*.egg-info
+.pytest_cache
+.mypy_cache
+
+# Локальные секреты и БД (в контейнере свои)
+.env
+.env.*
+!.env.example
+*.sqlite3
+db.sqlite3
+
+# Крупные/лишние артефакты
+*.log

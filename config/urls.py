@@ -15,8 +15,18 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
+from django.urls import include, path
+from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
+
+from .views import backend_root
 
 urlpatterns = [
+    path("", backend_root, name="backend-root"),
     path('admin/', admin.site.urls),
+    path('api/v1/auth/login/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
+    path('api/v1/auth/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
+    path('api/v1/', include('core.api_urls')),
+    path('api/v1/', include('academics.api_urls')),
+    path('api/v1/', include('tests.api_urls')),
+    path('api/v1/', include('results.api_urls')),
 ]
